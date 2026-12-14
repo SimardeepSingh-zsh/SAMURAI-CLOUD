@@ -1,24 +1,10 @@
-# Use an official Python runtime as a parent image
-FROM python:3.9-slim
+# This repository is a static site (index.html, styles.css, profiles/), so
+# serve it with nginx. The previous Python/gunicorn template referenced a
+# requirements.txt and a "yourapp" module that do not exist, so it never built.
+# nginx-unprivileged runs as a non-root user and listens on 8080.
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
-# Set environment variables
-ENV PYTHONUNBUFFERED 1
-ENV APP_HOME /app
+COPY index.html styles.css /usr/share/nginx/html/
+COPY profiles/ /usr/share/nginx/html/profiles/
 
-# Create and set the working directory
-WORKDIR $APP_HOME
-
-# Copy the requirements file into the container
-COPY requirements.txt $APP_HOME/
-
-# Install any needed packages specified in requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy the rest of the application code into the container
-COPY . $APP_HOME/
-
-# Expose a port the application will run on
-EXPOSE 8000
-
-# Define the command to run your application
-CMD ["gunicorn", "yourapp:app", "--bind", "0.0.0.0:8000"]
+EXPOSE 8080
