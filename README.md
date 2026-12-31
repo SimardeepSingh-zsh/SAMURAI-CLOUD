@@ -1,3 +1,49 @@
+# Samurai Cloud
+
+A community site for Hacktoberfest contributors. People add a profile, a hello-world script or a cloud project, and the site rebuilds itself from what's in this repository.
+
+[![CI](https://github.com/SimardeepSingh-zsh/SAMURAI-CLOUD/actions/workflows/ci.yml/badge.svg)](https://github.com/SimardeepSingh-zsh/SAMURAI-CLOUD/actions/workflows/ci.yml)
+
+## Run it
+
+Preview on your computer (Python 3.9 or newer, nothing to install):
+
+```sh
+python3 tools/build_site.py
+python3 -m http.server --directory dist 8000
+```
+
+Then open http://localhost:8000.
+
+Run the container (nginx as a non-root user on port 8080):
+
+```sh
+docker build -t samurai-cloud .
+docker run --rm -p 8080:8080 samurai-cloud
+```
+
+Deploy to Kubernetes:
+
+```sh
+kubectl apply -k .
+kubectl -n samurai-cloud port-forward svc/samurai-cloud 8080:80
+```
+
+The manifests run two replicas in a namespace that enforces the restricted Pod Security Standard, with a read-only root filesystem and a network policy that blocks outbound traffic. [cloud/samurai-cloud-on-kubernetes](cloud/samurai-cloud-on-kubernetes) explains the setup and how to try it on a local kind cluster.
+
+## How it works
+
+| Path | What it does |
+| --- | --- |
+| `tools/build_site.py` | Reads `CONTRIBUTING.md`, `profiles/`, `scripts/` and `cloud/`, and writes the site to `dist/`. Everything contributors write is HTML-escaped and only `http(s)` links are kept. |
+| `site/` | Page template, styles, script and fonts |
+| `tests/` | `python3 -m pytest` |
+| `Dockerfile`, `deploy/nginx.conf` | Builds the site, then serves it with `nginx-unprivileged` and security headers |
+| `kustomization.yaml`, `k8s/` | Namespace, Deployment, Service and NetworkPolicy |
+| `.github/workflows/ci.yml` | Runs the tests, builds the image, runs it and scans it with Trivy, validates the manifests, then publishes the image to `ghcr.io/simardeepsingh-zsh/samurai-cloud` on `main`. It can also deploy to GitHub Pages. |
+
+---
+
 ### Share Your Cloud Projects
 
 Do you have cloud-related projects, tips, or resources to share? We welcome contributions in the cloud directory! Whether it's a cloud deployment guide, a useful script, or best practices for cloud platforms, your contributions can help others learn and excel in cloud technologies.
@@ -49,7 +95,7 @@ Learn more at [Hacktoberfest Website](https://hacktoberfest.digitalocean.com/)
 How to Contribute?
 There are several ways to contribute to this project:
 
-- Add your name and bio to CONTRIBUTORS.md.
+- Add your name and bio to CONTRIBUTING.md.
 - Create a profile page in the profiles directory.
 - Add a "Hello, World" script in your preferred programming language.
 - Share your cloud projects in the cloud directory.
