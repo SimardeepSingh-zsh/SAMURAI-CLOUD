@@ -2,7 +2,7 @@
 
 # Stage 1 builds the static site from the repository's files.
 # Stage 2 serves it with nginx as a non-root user on port 8080.
-FROM python:3.13-alpine AS build
+FROM python:3.15-alpine AS build
 WORKDIR /src
 COPY tools/ tools/
 COPY site/ site/
