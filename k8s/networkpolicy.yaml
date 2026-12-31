@@ -1,0 +1,19 @@
+# Serving static files needs no outbound connections, so block them all and
+# only accept traffic on the nginx port. Enforced by CNIs that support
+# NetworkPolicy (Calico, Cilium and others); ignored otherwise.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: samurai-cloud
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: samurai-cloud
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8080
+  egress: []

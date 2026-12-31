@@ -1,10 +1,21 @@
+# Deploy the site with:  kubectl apply -k .
+# Remove it with:        kubectl delete -k .
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+namespace: samurai-cloud
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: samurai-cloud
+    includeSelectors: false
+
 resources:
-- profiles/
-- scripts/
-- Dockerfile
-- CONTRIBUTING.md
-- LICENSE
-- README.md
+  - k8s/namespace.yaml
+  - k8s/deployment.yaml
+  - k8s/service.yaml
+  - k8s/networkpolicy.yaml
+
+images:
+  - name: ghcr.io/simardeepsingh-zsh/samurai-cloud
+    newTag: latest

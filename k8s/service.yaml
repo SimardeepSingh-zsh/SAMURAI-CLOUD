@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: samurai-cloud
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: samurai-cloud
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
