@@ -17,7 +17,7 @@ RUN SITE_COMMIT="${SITE_COMMIT}" SITE_REPO_URL="${SITE_REPO_URL}" \
 
 # The slim variant leaves out nginx modules this site doesn't use (njs, xslt,
 # geoip, image filter), which keeps the attack surface small.
-FROM nginx/nginx-unprivileged:1.30-alpine-slim
+FROM nginx/nginx-unprivileged:1.31-alpine-slim
 LABEL org.opencontainers.image.title="Samurai Cloud" \
       org.opencontainers.image.description="Community site for SAMURAI-CLOUD contributors, built from the repository's files" \
       org.opencontainers.image.source="https://github.com/SimardeepSingh-zsh/SAMURAI-CLOUD" \
