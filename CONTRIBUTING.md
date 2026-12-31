@@ -34,6 +34,6 @@ To add your name to the list of contributors, follow this format:
 
 - Name: Ritik Shrestha (https://github.com/shresritik)
 - Location: Nepal
-- GitHub: Jatamer (https://github.com/shresritik)
+- GitHub: shresritik (https://github.com/shresritik)
 - LinkedIn: https://www.linkedin.com/in/ritik-shrestha-35043627b/
 - What I want to do before I die: Be rich

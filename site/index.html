@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Samurai Cloud</title>
+  <meta name="description" content="A community repository where open-source contributors add a profile, a hello-world script or a cloud project. This site is built from what they add.">
+  <meta name="theme-color" content="#1a2238">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zen-old-mincho-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">
+      <svg class="wordmark-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle class="mark-sun" cx="32" cy="32" r="30"/>
+        <path class="mark-figure" d="M10 36 C16 18 48 18 54 36 C46 26 18 26 10 36 Z"/>
+        <path class="mark-figure" d="M21 44 C21 30 43 30 43 44 Z"/>
+      </svg>
+      Samurai Cloud
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#contributors">Contributors</a></li>
+        <li><a href="#contribute">Contribute</a></li>
+        <li class="nav-extra"><a href="#work">Projects</a></li>
+        <li><a href="#run">Run it</a></li>
+        <li><a href="{{repo_url}}">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Samurai Cloud</h1>
+        <p class="lede">A community repository from Hacktoberfest 2023. Contributors add a profile, a hello-world script or a cloud project, and this page is built from what they add.</p>
+        <p class="actions">
+          <a class="button" href="#contribute">See how to contribute</a>
+          <a class="text-link" href="{{repo_url}}">Open the repository on GitHub</a>
+        </p>
+      </div>
+
+      <div class="hero-art">
+        <svg class="scene" viewBox="0 0 600 600" role="img" aria-labelledby="scene-title">
+          <title id="scene-title">A samurai in armour, seen from behind, stands on a cloud with his sword drawn, in front of a gold sun.</title>
+          <defs>
+            <g id="cloud-near-shape">
+              <circle cx="176" cy="540" r="22"/>
+              <circle cx="218" cy="526" r="32"/>
+              <circle cx="262" cy="508" r="40"/>
+              <circle cx="314" cy="502" r="44"/>
+              <circle cx="364" cy="514" r="36"/>
+              <circle cx="404" cy="530" r="28"/>
+              <circle cx="444" cy="542" r="20"/>
+              <circle cx="468" cy="540" r="20"/>
+              <rect x="160" y="530" width="318" height="34" rx="17"/>
+            </g>
+            <g id="cloud-far-shape">
+              <circle cx="66" cy="414" r="13"/>
+              <circle cx="90" cy="402" r="20"/>
+              <circle cx="118" cy="406" r="17"/>
+              <circle cx="140" cy="416" r="11"/>
+              <rect x="56" y="410" width="94" height="18" rx="9"/>
+            </g>
+            <g id="cloud-high-shape">
+              <circle cx="486" cy="150" r="11"/>
+              <circle cx="506" cy="140" r="17"/>
+              <circle cx="530" cy="145" r="13"/>
+              <circle cx="548" cy="153" r="9"/>
+              <rect x="478" y="148" width="78" height="14" rx="7"/>
+            </g>
+          </defs>
+
+          <circle class="sun" cx="300" cy="238" r="172"/>
+
+          <g class="mist mist-far">
+            <rect x="22" y="318" width="228" height="22" rx="11"/>
+            <rect x="362" y="282" width="216" height="18" rx="9"/>
+            <rect x="444" y="376" width="134" height="16" rx="8"/>
+          </g>
+
+          <use href="#cloud-far-shape" class="cloud-outline"/>
+          <use href="#cloud-far-shape" class="cloud-fill"/>
+          <use href="#cloud-high-shape" class="cloud-outline"/>
+          <use href="#cloud-high-shape" class="cloud-fill"/>
+
+          <g class="figure">
+            <path d="M232 168 C252 120 348 120 368 168 C350 140 250 140 232 168 Z"/>
+            <path d="M262 184 C262 146 338 146 338 184 Z"/>
+            <circle cx="300" cy="157" r="5"/>
+            <path class="plate" d="M258 180 L342 180 L366 214 L234 214 Z"/>
+            <path d="M264 212 L336 212 L348 326 L252 326 Z"/>
+            <path class="plate" d="M224 214 L270 211 L264 300 L210 308 Z"/>
+            <path class="plate" d="M330 211 L376 214 L390 308 L336 300 Z"/>
+            <path d="M222 300 L238 298 L240 342 L226 344 Z"/>
+            <circle cx="233" cy="348" r="7"/>
+            <path d="M362 298 L378 300 L384 338 L370 340 Z"/>
+            <path class="plate" d="M248 322 L352 322 L372 392 L228 392 Z"/>
+            <path d="M230 388 L370 388 L408 528 L192 528 Z"/>
+          </g>
+
+          <g class="lacing">
+            <line x1="252" y1="191" x2="348" y2="191"/>
+            <line x1="245" y1="202" x2="355" y2="202"/>
+            <line x1="223" y1="236" x2="265" y2="236"/>
+            <line x1="220" y1="258" x2="264" y2="258"/>
+            <line x1="217" y1="280" x2="262" y2="280"/>
+            <line x1="335" y1="236" x2="376" y2="236"/>
+            <line x1="336" y1="258" x2="380" y2="258"/>
+            <line x1="338" y1="280" x2="383" y2="280"/>
+            <line x1="274" y1="325" x2="265" y2="389"/>
+            <line x1="300" y1="325" x2="300" y2="389"/>
+            <line x1="326" y1="325" x2="335" y2="389"/>
+            <line x1="243" y1="345" x2="357" y2="345"/>
+            <line x1="237" y1="368" x2="363" y2="368"/>
+          </g>
+
+          <g class="pleats">
+            <line x1="300" y1="398" x2="300" y2="520"/>
+            <line x1="268" y1="398" x2="246" y2="520"/>
+            <line x1="332" y1="398" x2="354" y2="520"/>
+          </g>
+
+          <path class="gold" d="M300 262 C290 253 280 260 288 267 C292 270 296 267 300 262 Z M300 262 C310 253 320 260 312 267 C308 270 304 267 300 262 Z"/>
+          <path class="gold-stroke" d="M298 265 L292 283 M302 265 L308 283"/>
+
+          <line class="scabbard" x1="252" y1="330" x2="170" y2="398"/>
+          <circle class="gold" cx="167" cy="401" r="6"/>
+
+          <line class="handle" x1="371" y1="328" x2="383" y2="357"/>
+          <circle class="figure-fill" cx="377" cy="344" r="7"/>
+          <ellipse class="gold" cx="386" cy="362" rx="10" ry="4.5" transform="rotate(58 386 362)"/>
+          <path class="blade" d="M387 366 Q426 446 476 542 L468 545 Q419 451 381 370 Z"/>
+          <path class="blade-edge" d="M389 370 Q427 448 474 539"/>
+
+          <rect class="mist mist-near" x="150" y="470" width="380" height="22" rx="11"/>
+
+          <use href="#cloud-near-shape" class="cloud-outline"/>
+          <use href="#cloud-near-shape" class="cloud-fill"/>
+          <g class="curls">
+            <path d="M252 516 a9 9 0 1 1 9 9 a4.5 4.5 0 1 1 -4.5 -4.5"/>
+            <path d="M304 504 a11 11 0 1 1 11 11 a5.5 5.5 0 1 1 -5.5 -5.5"/>
+            <path d="M360 520 a8 8 0 1 1 8 8 a4 4 0 1 1 -4 -4"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="band" id="contributors" aria-labelledby="contributors-title">
+      <div class="wrap">
+        <h2 id="contributors-title">{{contributor_heading}}</h2>
+        <p class="section-intro">Everyone who adds their name to <a href="{{repo_url}}/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> answers one question: what do you want to do before you die?</p>
+        {{contributors}}
+      </div>
+    </section>
+
+    <section class="band band-alt" id="contribute" aria-labelledby="contribute-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="contribute-title">Add something</h2>
+          <p class="section-intro">Pick one of these, or do all four. Each one is a small pull request.</p>
+          <dl class="ways">
+            <dt>Your name and answer</dt>
+            <dd>Add an entry under Contributors in <code>CONTRIBUTING.md</code>, in the same format as the others.</dd>
+            <dt>A profile page</dt>
+            <dd>Create <code>profiles/your-github-name.md</code> with your name and a link to your GitHub.</dd>
+            <dt>A hello-world script</dt>
+            <dd>Add <code>scripts/hello_world_your-github-name</code> in any language, with that language's file extension.</dd>
+            <dt>A cloud project</dt>
+            <dd>Make a folder in <code>cloud/</code> with a <code>README.md</code> that explains what it does and how to deploy it.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3 class="steps-title">From fork to pull request</h3>
+          <ol class="steps">
+            <li>Fork the repository on GitHub.</li>
+            <li>Clone your fork and create a branch.</li>
+            <li>Add your file and commit it.</li>
+            <li>Push the branch to your fork.</li>
+            <li>Open a pull request. Once it's merged, this page rebuilds with your addition.</li>
+          </ol>
+          <p class="actions"><a class="button" href="{{repo_url}}/fork">Fork the repository</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">What people have added</h2>
+        <div class="split">
+          <div>
+            <h3>{{scripts_heading}}</h3>
+            {{scripts}}
+          </div>
+          <div>
+            <h3>{{profiles_heading}}</h3>
+            {{profiles}}
+            <h3>{{cloud_heading}}</h3>
+            {{cloud}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark" id="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <h2 id="run-title">Run it yourself</h2>
+        <p class="section-intro">A short Python script builds this page from the repository's files, and nginx serves it. Pick how you want to run it.</p>
+        <div class="commands">
+          <figure class="command">
+            <figcaption>Preview on your computer</figcaption>
+            <pre id="cmd-local" tabindex="0"><code>git clone {{repo_url}}.git
+cd {{repo_dir}}
+python3 tools/build_site.py
+python3 -m http.server --directory dist 8000</code></pre>
+            <button type="button" class="copy" data-copy="cmd-local" hidden>Copy commands</button>
+          </figure>
+          <figure class="command">
+            <figcaption>Run the container</figcaption>
+            <pre id="cmd-docker" tabindex="0"><code>docker build -t samurai-cloud .
+docker run --rm -p 8080:8080 samurai-cloud</code></pre>
+            <button type="button" class="copy" data-copy="cmd-docker" hidden>Copy commands</button>
+          </figure>
+          <figure class="command">
+            <figcaption>Deploy to Kubernetes</figcaption>
+            <pre id="cmd-k8s" tabindex="0"><code>kubectl apply -k .
+kubectl -n samurai-cloud port-forward svc/samurai-cloud 8080:80</code></pre>
+            <button type="button" class="copy" data-copy="cmd-k8s" hidden>Copy commands</button>
+          </figure>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built from the <a href="{{repo_url}}">SAMURAI-CLOUD repository</a> on {{build_date}}, at commit <a href="{{commit_url}}">{{commit}}</a>.</p>
+      <p>Code is licensed under GPL-3.0. The fonts, Zen Old Mincho and Zen Kaku Gothic New, are under the SIL Open Font License.</p>
+    </div>
+  </footer>
+</body>
+</html>
