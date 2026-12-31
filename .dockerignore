@@ -1,0 +1,8 @@
+.git
+.github
+dist
+tests
+k8s
+**/__pycache__
+**/*.pyc
+.pytest_cache
