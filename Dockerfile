@@ -15,12 +15,17 @@ ARG SITE_REPO_URL=https://github.com/SimardeepSingh-zsh/SAMURAI-CLOUD
 RUN SITE_COMMIT="${SITE_COMMIT}" SITE_REPO_URL="${SITE_REPO_URL}" \
     python3 tools/build_site.py --out /dist
 
-FROM nginx/nginx-unprivileged:1.30-alpine
+# The slim variant leaves out nginx modules this site doesn't use (njs, xslt,
+# geoip, image filter), which keeps the attack surface small.
+FROM nginx/nginx-unprivileged:1.30-alpine-slim
 LABEL org.opencontainers.image.title="Samurai Cloud" \
       org.opencontainers.image.description="Community site for SAMURAI-CLOUD contributors, built from the repository's files" \
       org.opencontainers.image.source="https://github.com/SimardeepSingh-zsh/SAMURAI-CLOUD" \
       org.opencontainers.image.licenses="GPL-3.0-only"
 ENV NGINX_ENTRYPOINT_QUIET_LOGS=1
+# Apply Alpine security fixes released since the base image was built.
+USER root
+RUN apk upgrade --no-cache
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /dist /usr/share/nginx/html
 USER 101
